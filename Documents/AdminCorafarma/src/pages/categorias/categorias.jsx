@@ -96,7 +96,6 @@ export default function TablaCategorias() {
             toast.error("Error al eliminar la categoria");
         }
     };
-
     return (
         <div>
             <Navbar />
@@ -105,22 +104,24 @@ export default function TablaCategorias() {
                 {/* Filtro */}
                 <div className="flex items-center  flex-col">
                     <div className="w-full flex flex-col md:flex-row justify-between p-3 gap-2 items-center">
-                        <input
-                            type="text"
-                            placeholder="Buscar por nombre o categoría"
-                            value={searchTerm}
-                            onChange={(e) => {
-                                setSearchTerm(e.target.value);
-                                setPaginaActual(1); // Reiniciar a página 1 al buscar
-                            }}
-                            className="w-full sm:w-[30%] p-2 border-2 border-gray-400 bg-white dark:bg-gray-700 dark:text-white rounded"
-                        />
-                        <div className="w-full md:w-auto flex flex-col md:flex-row gap-1">
+                        <div className="w-[30%]">
+                            <input
+                                type="text"
+                                placeholder="Buscar por nombre o categoría"
+                                value={searchTerm}
+                                onChange={(e) => {
+                                    setSearchTerm(e.target.value);
+                                    setPaginaActual(1); // Reiniciar a página 1 al buscar
+                                }}
+                                className="w-full p-2 border-2 border-gray-400 bg-white dark:bg-gray-700 dark:text-white rounded"
+                            />
+                        </div>
+                        <div className="w-[55%] flex flex-col md:flex-row gap-2 justify-end">
                             {/*Btn crear categorias */}
                             <Link to={`/admin/Crear-Categorias`}>
-                                <button className="cursor-pointer bg-green-500 text-white font-bold w-full px-5 py-2 rounded">Subir categoria</button>
+                                <button className="cursor-pointer bg-green-500 text-white font-bold px-5 py-2 rounded">Subir categoria</button>
                             </Link>
-                            <InvalidateCacheButton label="Actualizar Categorias" collection="categorias" />
+                            <InvalidateCacheButton label="Actualizar" collection="categorias" />
                             <ExportExcelButton
                                 onClick={exportarCategorias}
                                 disabled={categoriasFiltrados.length === 0}

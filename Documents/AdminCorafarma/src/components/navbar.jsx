@@ -46,7 +46,13 @@ const Navbar = () => {
   const location = useLocation();
 
   // Función para verificar si la ruta está activa
-  const isActive = (path) => location.pathname === path;
+ const isActive = (paths) => {
+  if (!Array.isArray(paths)) {
+    paths = [paths];
+  }
+
+  return paths.includes(location.pathname);
+};
 
   const { userData } = useAuth();
 
@@ -84,7 +90,7 @@ const Navbar = () => {
           {/* ================= GENERAL ================= */}
 
           {(tienePermiso("dashboard") || tienePermiso("estadisticas")) && (
-            <li className={`rounded-xl bg-zinc-900 overflow-hidden ${isActive("/admin" && "/admin/estadisticas") ? "text-red-500" : "text-gray-300"}`}>
+            <li className={`rounded-xl bg-zinc-900 overflow-hidden ${isActive("/admin","/admin/estadisticas") ? "text-red-500" : "text-gray-300"}`}>
 
               <button
                 onClick={() => toggleGroup("general")}
@@ -143,7 +149,7 @@ const Navbar = () => {
           {/* ================= USUARIOS ================= */}
 
           {(tienePermiso("users") || tienePermiso("users-admin")) && (
-            <li className="rounded-xl bg-zinc-900 overflow-hidden">
+            <li className={`rounded-xl bg-zinc-900 overflow-hidden ${isActive(["/admin/users", "/admin/users-admin"]) ? "text-red-500" : "text-gray-300"}`}>
 
               <button
                 onClick={() => toggleGroup("usuarios")}
@@ -206,8 +212,7 @@ const Navbar = () => {
             tienePermiso("categorias") ||
             tienePermiso("marcas")) && (
 
-              <li className="rounded-xl bg-zinc-900 overflow-hidden">
-
+              <li className={`rounded-xl bg-zinc-900 overflow-hidden ${isActive(["/admin/productos", "/admin/categorias","/admin/marcas"]) ? "text-red-500" : "text-gray-300"}`}>
                 <button
                   onClick={() => toggleGroup("catalogo")}
                   className="w-full flex justify-between items-center px-4 py-3 hover:bg-zinc-800 transition-colors"
@@ -263,8 +268,7 @@ const Navbar = () => {
           {/* ================= MARKETING ================= */}
 
           {(tienePermiso("campanas") || tienePermiso("banners") || tienePermiso("emails")) && (
-            <li className={`rounded-xl bg-zinc-900 overflow-hidden ${isActive("/admin/emails" && "/admin/banners" && "/admin/campanas") ? "text-red-500 font-bold" : "text-gray-300"}`}>
-
+            <li className={`rounded-xl bg-zinc-900 overflow-hidden ${isActive(["/admin/campanas", "/admin/banners","/admin/emails"]) ? "text-red-500" : "text-gray-300"}`}>
               <button
                 onClick={() => toggleGroup("marketing")}
                 className="w-full flex justify-between items-center px-4 py-3 hover:bg-zinc-800 transition-colors"
@@ -319,7 +323,7 @@ const Navbar = () => {
           {/* ================= VENTAS ================= */}
 
           {tienePermiso("pedidos") && (
-            <li className="rounded-xl bg-zinc-900 overflow-hidden">
+           <li className={`rounded-xl bg-zinc-900 overflow-hidden ${isActive(["/admin/pedidos"]) ? "text-red-500" : "text-gray-300"}`}>
 
               <button
                 onClick={() => toggleGroup("ventas")}

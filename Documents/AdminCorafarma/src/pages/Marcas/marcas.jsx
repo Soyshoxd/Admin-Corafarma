@@ -109,8 +109,8 @@ export default function TablaMarcas() {
 
 
                 {/* Filtros */}
-                <div className="w-full flex flex-col sm:flex-row gap-2 sm:gap-4 justify-between items-center bg-gray-400 dark:bg-gray-800 p-2 sm:p-4 rounded-lg mb-4">
-                    <div className="w-full">
+                <div className="w-full flex flex-col sm:flex-row gap-4 sm:gap-2 justify-between items-center bg-gray-400 dark:bg-gray-800 p-2 sm:p-4 rounded-lg mb-4">
+                    <div className="w-[80%]">
                         <input
                             type="text"
                             placeholder="Buscar por nombre"
