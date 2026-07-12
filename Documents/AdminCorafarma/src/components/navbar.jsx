@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { AiOutlineTeam } from 'react-icons/ai';
-import { FaBars, FaBoxOpen, FaClipboardCheck, FaRegImages, FaTimes, FaUsers } from 'react-icons/fa';
+import { FaBars, FaBoxOpen, FaClipboardCheck, FaRegImages, FaTimes, FaUserCircle, FaUsers } from 'react-icons/fa';
 import { IoGridOutline } from "react-icons/io5";
 import { TbWorld } from 'react-icons/tb';
 import { VscGraph } from 'react-icons/vsc';
@@ -13,12 +13,16 @@ import { MdMarkEmailUnread } from "react-icons/md";
 
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../context/AuthContext';
+import { FiLogOut } from 'react-icons/fi';
 
 
 const Navbar = () => {
   const [menuAbierto, setMenuAbierto] = useState(false);
-
   const toggleMenu = () => setMenuAbierto(!menuAbierto);
+  const toggleUserMenu = () => setUserMenuAbierto((prev) => !prev);
+  const [userMenuAbierto, setUserMenuAbierto] = useState(false);
+
+  const userMenuRef = useRef(null);
 
   const [openGroups, setOpenGroups] = useState({
     general: true,
@@ -27,6 +31,15 @@ const Navbar = () => {
     marketing: false,
     ventas: false,
   });
+  const handleLogout = async () => {
+    try {
+      await logout();
+      setUserMenuAbierto(false);
+      navigate('/login');
+    } catch (error) {
+      console.error('Error al cerrar sesión:', error);
+    }
+  };
 
   const toggleGroup = (group) => {
     setOpenGroups((prev) => {
@@ -48,13 +61,24 @@ const Navbar = () => {
   // Función para verificar si la ruta está activa
   const isActive = (path) => location.pathname === path;
 
-  const { userData } = useAuth();
+  const { userData, user, logout } = useAuth();
 
   const tienePermiso = (permiso) => {
     if (userData?.rol === 'admin') return true; // 👈 acceso total
 
     return userData?.permisos?.includes(permiso);
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
+        setUserMenuAbierto(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
 
   return (
     <>
@@ -65,7 +89,47 @@ const Navbar = () => {
         </button>
 
         <h1 className="text-xl font-bold w-full md:w-[20%]">Panel Admin</h1>
-        <ThemeToggle />
+
+        <div className="flex items-center gap-4">
+          <ThemeToggle />
+
+          {/* ===== Usuario ===== */}
+          <div className="relative" ref={userMenuRef}>
+            <button
+              onClick={toggleUserMenu}
+              className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer"
+            >
+              <FaUserCircle className="text-2xl" />
+              <p className="text-sm font-semibold text-white truncate">
+                {userData?.rol || user?.username || 'Usuario'}
+              </p>
+              <FaChevronDown
+                className={`text-xs transition-transform duration-200 ${userMenuAbierto ? "rotate-180" : ""}`}
+              />
+            </button>
+
+            {userMenuAbierto && (
+              <div className="absolute right-0 mt-2 w-56 bg-zinc-900 rounded-xl shadow-lg overflow-hidden z-50 border border-zinc-800">
+                <div className="px-4 py-3 border-b border-zinc-800">
+                  <p className="text-sm font-semibold text-white truncate">
+                    {userData?.nombre || 'Usuario'}
+                  </p>
+                  {userData?.rol && (
+                    <p className="text-xs text-red-500 mt-1 capitalize">{userData.rol}</p>
+                  )}
+                </div>
+
+                <button
+                  onClick={handleLogout}
+                  className="w-full flex items-center gap-2 px-4 py-3 text-sm text-gray-300 hover:bg-zinc-800 hover:text-red-500 transition-colors cursor-pointer"
+                >
+                  <FiLogOut />
+                  Cerrar sesión
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </nav>
 
       {/* Sidebar */}

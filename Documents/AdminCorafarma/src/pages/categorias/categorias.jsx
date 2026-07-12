@@ -138,27 +138,40 @@ export default function TablaCategorias() {
                             </tr>
                         </thead>
                         <tbody>
-                            {categoriasPagina.map((categoria) => (
+                            {
+                                categoriasPagina.length === 0 ? (
+                                    <tr>
+                                        <td
+                                            colSpan={3}
+                                            className="text-center py-8 text-gray-500"
+                                        >
+                                            {searchTerm
+                                                ? "No se encontraron categorias."
+                                                : "Aún no hay categorias creadas."}
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    categoriasPagina.map((categoria) => (
 
-                                <tr key={categoria.id} className="bg-white dark:bg-gray-800 text-black dark:text-white">
-                                    <td className="p-2 border bg-white dark:bg-gray-800 flex justify-center items-center">
-                                        {categoria.icono?.url ?? categoria.icono ? (
-                                            <img src={categoria.icono?.url ?? categoria.icono} alt={categoria.nombre} className="h-20 w-20 object-cover object-center rounded" />
-                                        ) : (
-                                            <span>Sin imagen</span>
-                                        )}
-                                    </td>
-                                    <td className="p-2 border">{categoria.nombre}</td>
-                                    <td className="p-2 border ">
-                                        <div className="flex flex-col gap-4 md:flex-row">
-                                            <Link to={`/admin/editar-categoria/${encodeURIComponent(categoria.id)}`}>
-                                                <button className="bg-blue-400 px-2 py-1 rounded mr-2 cursor-pointer">Editar</button>
-                                            </Link>
-                                            <button className="bg-red-600 text-white px-2 py-1 rounded cursor-pointer" onClick={() => EliminarCategoria(categoria)}>Eliminar</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
+                                        <tr key={categoria.id} className="bg-white dark:bg-gray-800 text-black dark:text-white">
+                                            <td className="p-2 border bg-white dark:bg-gray-800 flex justify-center items-center">
+                                                {categoria.icono?.url ?? categoria.icono ? (
+                                                    <img src={categoria.icono?.url ?? categoria.icono} alt={categoria.nombre} className="h-20 w-20 object-cover object-center rounded" />
+                                                ) : (
+                                                    <span>Sin imagen</span>
+                                                )}
+                                            </td>
+                                            <td className="p-2 border">{categoria.nombre}</td>
+                                            <td className="p-2 border ">
+                                                <div className="flex flex-col gap-4 md:flex-row">
+                                                    <Link to={`/admin/editar-categoria/${encodeURIComponent(categoria.id)}`}>
+                                                        <button className="bg-blue-400 px-2 py-1 rounded mr-2 cursor-pointer">Editar</button>
+                                                    </Link>
+                                                    <button className="bg-red-600 text-white px-2 py-1 rounded cursor-pointer" onClick={() => EliminarCategoria(categoria)}>Eliminar</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    )))}
                         </tbody>
                     </table>
 

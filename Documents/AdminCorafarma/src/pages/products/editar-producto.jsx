@@ -72,7 +72,7 @@ const EditarProducto = () => {
         const data = docSnap.data();
         setNombre(data.nombre || '');
         setDescripcionCorta(data.descripcioncorta || '');
-        setMarcaSeleccionada(data.marcaNombre || '');
+        setMarcaSeleccionada(data.marcaId || '');
         setDescuento(data.descuento || 0);
         setBiografia(data.biografia || '');
         setCategoriaSeleccionada({
@@ -139,6 +139,7 @@ const EditarProducto = () => {
         biografia,
         categoriaIds: categoriaSeleccionada.categoriaIds,
         subcategoriaIds: categoriaSeleccionada.subcategoriaIds,
+        marcaId: marcaObj?.id || '',
         marcaNombre: marcaObj?.nombre || '',
         precio,
         descuento,

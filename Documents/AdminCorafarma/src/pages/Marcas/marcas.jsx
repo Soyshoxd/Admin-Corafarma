@@ -137,7 +137,7 @@ export default function TablaMarcas() {
                 </div>
 
                 {/* Tabla */}
-                <div className="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow min-h-145 flex flex-col justify-between">
+                <div className="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow flex flex-col justify-between">
                     <table className="min-w-full table-auto border-collapse">
                         <thead className="bg-gray-500 dark:bg-gray-900 border p-2">
                             <tr>
@@ -148,56 +148,69 @@ export default function TablaMarcas() {
                             </tr>
                         </thead>
                         <tbody>
-                            {marcasPaginadas.map((marca) => (
-                                <tr key={marca.id} className="bg-white dark:bg-gray-800">
-                                    <td className="p-2 border">
-                                        {marca.icono?.url ?? marca.url ? (
-                                            <img
-                                                src={marca.icono?.url ?? marca.url}
-                                                alt={marca.nombre}
-                                                className="h-17 w-full object-cover rounded"
-                                            />
-                                        ) : (
-                                            <span>Sin imagen</span>
-                                        )}
-                                    </td>
-                                    <td className="p-2 border">{marca.nombre}</td>
-                                    <td className="p-2 border text-center ">
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                cambiarDestacado(marca.id, !marca.mostrarEnSlider)
-                                            }
-                                            className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors ${marca.mostrarEnSlider
-                                                ? "bg-green-500"
-                                                : "bg-gray-300"
-                                                }`}
+                            {
+                                marcasPaginadas.length === 0 ? (
+                                    <tr>
+                                        <td
+                                            colSpan={4}
+                                            className="text-center py-8 text-gray-500"
                                         >
-                                            <span
-                                                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${marca.mostrarEnSlider
-                                                    ? "translate-x-6"
-                                                    : "translate-x-1"
-                                                    }`}
-                                            />
-                                        </button>
-                                    </td>
-                                    <td className="p-2 border">
-                                        <div className="flex flex-col md:flex-row items-center justify-around gap-2">
-                                            <Link to={`/admin/editar-marca/${marca.id}`}>
-                                                <button className="bg-blue-400 px-4 py-1 rounded cursor-pointer">
-                                                    Editar
-                                                </button>
-                                            </Link>
-                                            <button
-                                                className="bg-red-600 text-white px-2 py-1 rounded cursor-pointer"
-                                                onClick={() => EliminarMarca(marca)}
-                                            >
-                                                Eliminar
+                                            {searchTerm
+                                                ? "No se encontraron marcas."
+                                                : "Aún no hay categorias marcas."}
+                                        </td>
+                                    </tr>
+                                ):(
+                            marcasPaginadas.map((marca) => (
+                            <tr key={marca.id} className="bg-white dark:bg-gray-800">
+                                <td className="p-2 border">
+                                    {marca.icono?.url ?? marca.url ? (
+                                        <img
+                                            src={marca.icono?.url ?? marca.url}
+                                            alt={marca.nombre}
+                                            className="h-17 w-full object-cover rounded"
+                                        />
+                                    ) : (
+                                        <span>Sin imagen</span>
+                                    )}
+                                </td>
+                                <td className="p-2 border">{marca.nombre}</td>
+                                <td className="p-2 border text-center ">
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            cambiarDestacado(marca.id, !marca.mostrarEnSlider)
+                                        }
+                                        className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors ${marca.mostrarEnSlider
+                                            ? "bg-green-500"
+                                            : "bg-gray-300"
+                                            }`}
+                                    >
+                                        <span
+                                            className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${marca.mostrarEnSlider
+                                                ? "translate-x-6"
+                                                : "translate-x-1"
+                                                }`}
+                                        />
+                                    </button>
+                                </td>
+                                <td className="p-2 border">
+                                    <div className="flex flex-col md:flex-row items-center justify-around gap-2">
+                                        <Link to={`/admin/editar-marca/${marca.id}`}>
+                                            <button className="bg-blue-400 px-4 py-1 rounded cursor-pointer">
+                                                Editar
                                             </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
+                                        </Link>
+                                        <button
+                                            className="bg-red-600 text-white px-2 py-1 rounded cursor-pointer"
+                                            onClick={() => EliminarMarca(marca)}
+                                        >
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            )))}
                         </tbody>
                     </table>
 

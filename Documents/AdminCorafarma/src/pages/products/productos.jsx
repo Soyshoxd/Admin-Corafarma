@@ -187,7 +187,7 @@ export default function TablaProductos() {
 
                         <input
                             type="text"
-                            placeholder="Buscar por nombre o categoría"
+                            placeholder="Buscar por nombre"
                             value={searchTerm}
                             onChange={(e) => {
                                 setSearchTerm(e.target.value);
@@ -197,7 +197,7 @@ export default function TablaProductos() {
                         />
                     </div>
                     <div className="flex flex-col md:flex-row justify-between items-end w-full">
-                        <div className="w-[20%]">
+                        <div className="w-full md:w-[20%]">
                             <h2 className="font-bold">Categorias:</h2>
                             <select
                                 value={categoriaSeleccionada}
@@ -228,7 +228,7 @@ export default function TablaProductos() {
                                 ))}
                             </select>
                         </div>
-                        <div className="w-[20%]">
+                        <div className="w-full md:w-[20%]">
                             <h2 className="font-bold">Subcategorias:</h2>
                             <select
                                 value={subcategoriaSeleccionada}
@@ -255,7 +255,7 @@ export default function TablaProductos() {
 
                             </select>
                         </div>
-                        <div className="w-[20%]">
+                        <div className="w-full md:w-[20%]">
                             <h2 className="font-bold">Marcas:</h2>
                             <select
                                 value={marcaSeleccionada}
@@ -283,7 +283,7 @@ export default function TablaProductos() {
                             </select>
 
                         </div>
-                        <div className="w-[20%]">
+                        <div className="w-full md:w-[20%]">
                             <button
                                 onClick={() => {
                                     setSearchTerm("");

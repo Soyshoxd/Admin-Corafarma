@@ -60,6 +60,7 @@ const UsersTable = () => {
             <div className="p-2 sm:p-5 text-black bg-white dark:bg-gray-700 dark:text-white min-h-screen">
                 <div className="flex flex-col md:flex-row gap-2 justify-between items-center mb-4">
                     <h2 className="text-2xl font-bold">Usuarios administrativos</h2>
+                    
                 </div>
 
                 <div className="overflow-x-auto bg-white dark:bg-gray-800 rounded shadow">
