@@ -1,8 +1,10 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "../firebase/firebase-server";
-
+import { doc, getDoc, collection, query, where, getDocs, } from "firebase/firestore";
+import { db } from "../firebase/firebase-server";
 const AuthContext = createContext();
+
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -10,22 +12,40 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
 
+
+
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      setLoading(true);
+
+      try {
+        if (!currentUser) {
+          setUser(null);
+          setUserData(null);
+          return;
+        }
+
         setUser(currentUser);
 
-        const storedData = JSON.parse(localStorage.getItem("userData"));
-        setUserData(storedData);
-      } else {
-        setUser(null);
-        setUserData(null);
-      }
+        const q = query(
+          collection(db, "user-admin"),
+          where("uid", "==", currentUser.uid)
+        );
 
-      setLoading(false);
+        const snapshot = await getDocs(q);
+
+        setUserData(
+          snapshot.empty ? null : snapshot.docs[0].data()
+        );
+
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
     });
 
-    return () => unsubscribe();
+    return unsubscribe;
   }, []);
 
   const logout = async () => {
@@ -36,7 +56,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, userData, loading }}>
+    <AuthContext.Provider value={{ user, userData, loading, logout }}>
       {children}
     </AuthContext.Provider>
   );

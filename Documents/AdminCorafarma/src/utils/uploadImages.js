@@ -9,7 +9,8 @@ const IMAGE_PRESETS = {
   product: "f_auto,q_auto,w_800,h_800,c_fill,g_auto/",
   campa: "f_auto,q_auto,w_900,h_900,c_fill,g_auto/",
   banner: "w_1920/",
-  campaigns: "w_1920,h_600,c_fill/"
+  campaigns: "w_1920,h_600,c_fill/",
+  email: "f_auto,q_auto,w_1200,h_600,c_fill,g_auto/"
 };
 
 const uploadImageToCloudinary = async (file, type = "product", publicId = null) => {
